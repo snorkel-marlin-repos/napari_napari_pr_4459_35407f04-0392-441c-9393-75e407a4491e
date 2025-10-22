@@ -113,8 +113,8 @@ def test_write(mock_pm: PluginManager):
     writer.exec.return_value = ['']
     assert _npe2.write_layers('some_file.tif', [points], writer=writer) == ['']
     mock_pm.commands.get.assert_not_called()
-    writer.exec.assert_called_once()
-    assert writer.exec.call_args_list[0].kwargs['args'][0] == 'some_file.tif'
+    expected_args = ('some_file.tif', *points.as_layer_data_tuple()[:2])
+    writer.exec.assert_called_once_with(args=expected_args)
 
 
 def test_get_widget_contribution(mock_pm):
