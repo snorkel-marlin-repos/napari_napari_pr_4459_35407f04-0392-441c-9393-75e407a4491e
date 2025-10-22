@@ -1,5 +1,3 @@
-import time
-
 import numpy as np
 import pytest
 
@@ -584,8 +582,6 @@ def test_active_layer_status_update():
     assert len(viewer.layers) == 2
     assert viewer.layers.selection.active == viewer.layers[1]
 
-    # wait 1 s to avoid the cursor event throttling
-    time.sleep(1)
     viewer.cursor.position = [1, 1, 1, 1, 1]
     assert viewer.status == viewer.layers.selection.active.get_status(
         viewer.cursor.position, world=True
@@ -845,7 +841,7 @@ def test_open_or_get_error_prefered_plugin(mock_npe2_pm, tmp_reader, tmp_path):
     np.save(pth, np.random.random((10, 10)))
 
     with restore_settings_on_exit():
-        get_settings().plugins.extension2reader = {'.npy': 'builtins'}
+        get_settings().plugins.extension2reader = {'*.npy': 'builtins'}
 
         tmp_reader(mock_npe2_pm, 'fake-reader', filename_patterns=['*.npy'])
         tmp_reader(
@@ -862,7 +858,7 @@ def test_open_or_get_error_cant_find_plugin(mock_npe2_pm, tmp_reader):
     viewer = ViewerModel()
 
     with restore_settings_on_exit():
-        get_settings().plugins.extension2reader = {'.fake': 'fake-reader'}
+        get_settings().plugins.extension2reader = {'*.fake': 'fake-reader'}
 
         tmp_reader(mock_npe2_pm, 'other-fake-reader')
 
